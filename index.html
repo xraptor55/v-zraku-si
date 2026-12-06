@@ -122,11 +122,34 @@
         linear-gradient(135deg, #071522, #102d40);
     }
 
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 45px;
+    }
+
     .hero-content {
       max-width: 720px;
       padding: 100px 0;
       position: relative;
       z-index: 2;
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 390px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 15px 45px rgba(0,0,0,.3);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .eyebrow {
@@ -610,6 +633,14 @@
     /* MOBILNA PRILAGODITEV */
 
     @media (max-width: 850px) {
+      .hero-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image {
+        height: 330px;
+      }
+
       .hero-decoration {
         right: -100px;
         opacity: .35;
@@ -652,6 +683,10 @@
 
       .hero-content {
         padding: 75px 0;
+      }
+
+      .hero-image {
+        height: 260px;
       }
 
       .hero p {
@@ -714,25 +749,31 @@
     <!-- UVOD -->
     <section class="hero" id="domov">
       <div class="container">
-        <div class="hero-content">
-          <div class="eyebrow">Profesionalno snemanje z dronom</div>
+        <div class="hero-layout">
+          <div class="hero-content">
+            <div class="eyebrow">Profesionalno snemanje z dronom</div>
 
-          <h1>
-            Vaš pogled na svet<br>
-            <span>iz zraka.</span>
-          </h1>
+            <h1>
+              Vaš pogled na svet<br>
+              <span>iz zraka.</span>
+            </h1>
 
-          <p>
-            Zračno fotografiranje in snemanje v visoki ločljivosti.
-            Odkrijte novo perspektivo vašega objekta, nepremičnine ali projekta.
-          </p>
+            <p>
+              Zračno fotografiranje in snemanje v visoki ločljivosti.
+              Odkrijte novo perspektivo vašega objekta, nepremičnine ali projekta.
+            </p>
 
-          <a href="#kontakt" class="btn">Pošljite povpraševanje →</a>
+            <a href="#kontakt" class="btn">Pošljite povpraševanje →</a>
+          </div>
+
+          <div class="hero-image">
+            <img
+              src="./dron%20stolpnica.jpg"
+              alt="Dron in stolpnica"
+              fetchpriority="high"
+            >
+          </div>
         </div>
-      </div>
-
-      <div class="hero-decoration">
-        <div class="drone-icon">✥</div>
       </div>
     </section>
 
